@@ -1,0 +1,95 @@
+/* 设计令牌系统 - Design Tokens */
+:root {
+  /* ========== 角色主题色彩 ========== */
+  /* 会员 - 活力能量系 */
+  --member-primary-start: #ff6b6b;
+  --member-primary-end: #ffa07a;
+  --member-gradient: linear-gradient(135deg, #ff6b6b 0%, #ffa07a 100%);
+  --member-glow: 0 4px 20px rgba(255, 107, 107, 0.3);
+  
+  /* 教练 - 专业深蓝系 */
+  --coach-primary-start: #1a237e;
+  --coach-primary-end: #283593;
+  --coach-gradient: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  --coach-glow: 0 4px 20px rgba(26, 35, 126, 0.3);
+  
+  /* 管理员 - 科技暗黑系 */
+  --admin-primary-start: #0f0c29;
+  --admin-primary-end: #302b63;
+  --admin-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  --admin-glow: 0 4px 20px rgba(15, 12, 41, 0.3);
+  
+  /* ========== 通用强调色 ========== */
+  --accent-gold: #ffd700;
+  --accent-energy: #ff6b6b;
+  --accent-success: #00c853;
+  --accent-info: #00bcd4;
+  --accent-warning: #ff9800;
+  --accent-danger: #f44336;
+  
+  /* ========== 中性色板 ========== */
+  --neutral-50: #fafafa;
+  --neutral-100: #f5f5f5;
+  --neutral-200: #e0e0e0;
+  --neutral-300: #bdbdbd;
+  --neutral-400: #9e9e9e;
+  --neutral-500: #757575;
+  --neutral-600: #616161;
+  --neutral-700: #424242;
+  --neutral-800: #212121;
+  --neutral-900: #1a1a1a;
+  
+  /* ========== 功能色 ========== */
+  --success-light: #e8f5e9;
+  --success-main: #4caf50;
+  --warning-light: #fff3e0;
+  --warning-main: #ff9800;
+  --danger-light: #ffebee;
+  --danger-main: #f44336;
+  --info-light: #e3f2fd;
+  --info-main: #2196f3;
+  
+  /* ========== 动画时长 ========== */
+  --duration-instant: 0.1s;
+  --duration-fast: 0.2s;
+  --duration-normal: 0.4s;
+  --duration-slow: 0.8s;
+  --duration-slower: 1.2s;
+  
+  /* ========== 缓动函数 ========== */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-elastic: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  
+  /* ========== 阴影层级 ========== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.25);
+  
+  /* ========== 圆角 ========== */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+  
+  /* ========== 间距系统 ========== */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+}
+
+/* ========== 深色模式变量 ========== */
+[data-theme="dark"] {
+  --neutral-50: #1a1a1a;
+  --neutral-100: #212121;
+  --neutral-800: #f5f5f5;
+  --neutral-900: #fafafa;
+}

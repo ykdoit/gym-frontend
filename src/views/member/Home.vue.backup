@@ -1,0 +1,68 @@
+<template>
+  <div>
+    <!-- 欢迎卡片 -->
+    <el-card style="margin-bottom: 20px;">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <el-avatar :size="60" style="background: #409EFF; font-size: 24px;">🏋️</el-avatar>
+        <div>
+          <h2>你好，{{ userInfo.realName }}</h2>
+          <p style="color: #909399;">会员卡号：{{ userInfo.memberCard }}　到期：{{ userInfo.expireDate }}　剩余课程：{{ userInfo.courseCount }}次</p>
+        </div>
+      </div>
+    </el-card>
+
+    <!-- 快捷入口 -->
+    <el-row :gutter="20" style="margin-bottom: 20px;">
+      <el-col :span="6" v-for="item in shortcuts" :key="item.path">
+        <el-card shadow="hover" style="cursor: pointer; text-align: center;" @click="router.push(item.path)">
+          <div style="font-size: 32px; margin-bottom: 8px;">{{ item.icon }}</div>
+          <div>{{ item.label }}</div>
+        </el-card>
+      </el-col>
+    </el-row>
+
+    <!-- 今日课程 -->
+    <el-card>
+      <template #header><span style="font-weight: bold;">📅 今日课程</span></template>
+      <el-table :data="todayCourses" stripe>
+        <el-table-column prop="name" label="课程" />
+        <el-table-column prop="time" label="时间" width="150" />
+        <el-table-column prop="place" label="地点" width="100" />
+        <el-table-column prop="coachName" label="教练" width="100" />
+        <el-table-column label="剩余名额" width="120">
+          <template #default="{ row }">
+            <el-tag :type="row.enrolled >= row.capacity ? 'danger' : 'success'">
+              {{ row.enrolled }}/{{ row.capacity }}
+            </el-tag>
+          </template>
+        </el-table-column>
+      </el-table>
+    </el-card>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { getUserInfo, getCourseList }  from '../../api/index.js'
+
+const router = useRouter()
+const userInfo = ref({})
+const todayCourses = ref([])
+
+const shortcuts = [
+  { icon: '📅', label: '预约课程', path: '/member/course' },
+  { icon: '📋', label: '我的课程', path: '/member/my-course' },
+  { icon: '✅', label: '签到', path: '/member/checkin' },
+  { icon: '🏋️', label: '器材租借', path: '/member/equipment' }
+]
+
+onMounted(async () => {
+  const token = localStorage.getItem('token')
+  const res = await getUserInfo(token)
+  if (res.code === 200) userInfo.value = res.data
+
+  const courseRes = await getCourseList()
+  if (courseRes.code === 200) todayCourses.value = courseRes.data.list.slice(0, 4)
+})
+</script>
